@@ -1,0 +1,16 @@
+name: Exe Windows
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e .[dev,build]
+      - run: pytest -q
+        env: {QT_QPA_PLATFORM: offscreen}
+      - run: pyinstaller --noconfirm --clean --onefile --windowed --name GEO-PLANS5 --collect-data pyproj --collect-all pymupdf lancer_geoplans.py
+      - run: dist\GEO-PLANS5.exe --selftest
+      - uses: actions/upload-artifact@v4
+        with: {name: GEO-PLANS5, path: dist/GEO-PLANS5.exe}

@@ -1,0 +1,16 @@
+[project]
+name = "geoplans5"
+version = "5.0.0.dev1"
+description = "Assemblage des réponses DT-DICT et plans de dossier (usage personnel)"
+requires-python = ">=3.12"
+dependencies = ["pyproj>=3.6", "PySide6>=6.7", "PyMuPDF>=1.24"]
+
+[project.optional-dependencies]
+# ajoutées aux étapes suivantes
+pdf = ["opencv-python-headless>=4.9", "numpy>=1.26"]
+dao = ["ezdxf>=1.3"]
+dev = ["pytest>=8"]
+build = ["pyinstaller>=6.10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
