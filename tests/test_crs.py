@@ -26,7 +26,8 @@ def test_conversion_de_liste_identique_au_point_par_point():
     pts = [(4.89, 45.77), (4.80, 45.75)]
     lot = crs.convertir_points(pts, 4326, 2154)
     un = [crs.convertir(*p, 4326, 2154) for p in pts]
-    assert lot == pytest.approx(un)
+    for a, b in zip(lot, un, strict=True):
+        assert a == pytest.approx(b)
 
 def test_epsg_refuse():
     with pytest.raises(ValueError):
